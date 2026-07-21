@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body {
+  background: theme('colors.ink.bg');
+  color: theme('colors.ink.text');
+  font-family: theme('fontFamily.sans');
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Leaflet — koyu zemin uyumu */
+.leaflet-container { background: theme('colors.ink.bg'); }
+.leaflet-popup-content-wrapper {
+  background: theme('colors.ink.surface');
+  color:      theme('colors.ink.text');
+  border:     1px solid theme('colors.ink.border');
+}
+.leaflet-popup-tip { background: theme('colors.ink.surface'); }
+.leaflet-popup-content { font-size: 11px; font-family: theme('fontFamily.mono'); }
+.leaflet-control-zoom a {
+  background: theme('colors.ink.surface') !important;
+  color:      theme('colors.ink.text')    !important;
+  border-color: theme('colors.ink.border') !important;
+}
+.leaflet-control-attribution {
+  background: rgba(14,17,23,0.7) !important;
+  color: theme('colors.ink.muted') !important;
+}
+.leaflet-control-attribution a { color: theme('colors.ink.muted') !important; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: theme('colors.ink.border'); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: theme('colors.brand.accent'); }
+
+/* Input styling — Settings sayfasinda kullanilan */
+.i-input {
+  @apply bg-ink-bg border border-ink-border rounded-md px-3 py-2
+         font-mono text-sm text-ink-text w-full
+         focus:outline-none focus:border-brand-accent transition-colors;
+}
