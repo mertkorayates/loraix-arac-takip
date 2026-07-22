@@ -65,7 +65,7 @@ export default function Dashboard() {
                   sub={`son ${onlineThr}s içinde uplink`} />
         <StatCard label="Son 24 Saat — Uplink"  value={upl24} accent="info" />
         <StatCard label="Fabrika İçinde" value={inFactory} accent="warn"
-                  sub="gateway var · geçerli GPS yok" />
+                  sub="gateway kapsamasındaki araçlar" />
       </div>
 
       <div className="bg-ink-surface border border-ink-border rounded-xl overflow-hidden flex flex-col min-h-0">
@@ -74,7 +74,7 @@ export default function Dashboard() {
           <div className="ml-auto flex gap-3 text-[11px] text-ink-muted">
             <Legend color="#3FB950" label="Online araç" pulse />
             <Legend color="#8B949E" label="Offline · son bilinen" />
-            <span className="text-signal-warn">Fabrikadakiler haritada gösterilmez</span>
+            <span className="text-signal-warn">GPS'siz araç haritada gösterilmez</span>
           </div>
         </div>
         <div className="flex-1 min-h-[350px]">

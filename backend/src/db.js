@@ -205,8 +205,8 @@ const stmtStats = db.prepare(`
   SELECT
     (SELECT COUNT(*) FROM devices)                              AS total,
     (SELECT COUNT(*) FROM devices WHERE last_seen >= ?)         AS online,
-    (SELECT COUNT(*) FROM devices
-      WHERE last_seen >= ? AND location_state = 'gateway_coverage') AS in_factory,
+    /* Bu kurulumda uplink alinan cihaz fabrika gateway kapsamasindadir. */
+    (SELECT COUNT(*) FROM devices WHERE last_seen >= ?)         AS in_factory,
     (SELECT COUNT(*) FROM uplinks WHERE received_at >= ?)       AS uplinks_24h,
     (SELECT COUNT(*) FROM positions WHERE received_at >= ?)     AS positions_24h
 `);

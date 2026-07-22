@@ -12,8 +12,9 @@ kurulur. ChirpStack uplink'lerini MQTT'den dinler, SQLite'a yazar, React dashboa
 - **Online/offline tespit** — eşik konfigüre edilebilir (default 120 sn)
 - **Real-time push** — Socket.IO ile yeni uplink/konum anında dashboard'a düşer
 - **Auto-discovery** — yeni DevEUI ilk uplink'te otomatik kayıt
-- **GPS kalite filtresi** — geçersiz/yüksek HDOP konumu kaydedilmez; cihaz gateway
-  kapsamasında ve GPS yok olarak gösterilir (varsayılan maksimum HDOP: 10)
+- **Fabrika kapsaması** — gateway'den uplink alınan araç GPS olsa da olmasa da
+  fabrika içinde sayılır; geçersiz/yüksek HDOP konumu kaydedilmez ve haritada
+  gösterilmez (varsayılan maksimum HDOP: 10)
 - **Tek dosya DB** — `backend/data/loraix.db` (SQLite, başka servis gerekmez)
 
 ## Mimari

@@ -25,13 +25,15 @@ export default function DeviceRow({ device, onlineThresholdS = 120 }) {
           </div>
         </div>
         <div className="text-xs text-ink-muted hidden sm:block">
-          {inFactory
-            ? <span className="text-signal-warn font-medium">
-                {isOnline ? 'Fabrika içinde · GPS yok' : 'Son sinyal fabrikadan'}
+          {isOnline
+            ? <span className={`font-medium ${inFactory ? 'text-signal-warn' : 'text-signal-ok'}`}>
+                Fabrika içinde · {inFactory ? 'GPS yok' : 'GPS geçerli'}
               </span>
-            : device.last_lat != null
-            ? <span className="font-mono">{device.last_lat.toFixed(4)}, {device.last_lon.toFixed(4)}</span>
-            : <span className="italic">konum yok</span>}
+            : inFactory
+              ? <span className="text-signal-warn font-medium">Son sinyal fabrikadan · GPS yok</span>
+              : device.last_lat != null
+                ? <span className="text-ink-muted">Son sinyal fabrikadan · GPS geçerli</span>
+                : <span className="italic">konum yok</span>}
         </div>
         <div className="text-xs hidden md:block">
           {device.last_rssi != null

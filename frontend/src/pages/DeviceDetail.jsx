@@ -120,7 +120,7 @@ export default function DeviceDetail() {
           {inFactory
             ? (isOnline ? 'Fabrika içinde · Gateway kapsamasında' : 'Son sinyal fabrika içinden')
             : device.location_state === 'gps'
-              ? 'GPS konumu geçerli'
+              ? (isOnline ? 'Fabrika içinde · GPS geçerli' : 'Son sinyal fabrikadan · GPS geçerli')
               : 'Konum durumu bekleniyor'}
         </div>
         <div className="text-xs text-ink-muted mt-1">
@@ -128,7 +128,7 @@ export default function DeviceDetail() {
             ? <>Son paket alındığında GPS doğruluğu geçersizdi
                 {device.last_hdop != null ? ` (HDOP ${device.last_hdop})` : ''}.
                 Bu ölçüm konum geçmişine eklenmedi ve haritada gösterilmiyor.</>
-            : <>Son geçerli konum haritada ve konum geçmişinde gösteriliyor
+            : <>Gateway bağlantısı ve GPS geçerli. Son konum haritada ve konum geçmişinde gösteriliyor
                 {device.last_hdop != null ? ` (HDOP ${device.last_hdop})` : ''}.</>}
         </div>
       </div>
