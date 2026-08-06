@@ -17,7 +17,7 @@ cd loraix-console
 ## 2. Kur ve PM2 ile başlat
 
 ```bash
-npm install
+npm run setup
 sudo npm install -g pm2
 pm2 start ecosystem.config.cjs
 ```
@@ -60,7 +60,7 @@ Arayüz: `http://SUNUCU_IP:3001`
 Yeni paketi aynı klasörün üzerine açtıktan sonra:
 
 ```bash
-npm install
+npm run setup
 pm2 restart loraix-console
 ```
 

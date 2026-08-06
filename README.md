@@ -41,10 +41,12 @@ kurulur. ChirpStack uplink'lerini MQTT'den dinler, SQLite'a yazar, React dashboa
 
 ```bash
 cd loraix-console
-npm run install:all       # backend + frontend bagimliliklarini yukler
-npm run build             # frontend production bundle'ini olusturur
+npm run setup             # backend + frontend kurulumunu ve build'i yapar
 npm start                 # tek port (3001) backend + UI'yi servis eder
 ```
+
+Windows'ta alternatif olarak `install.bat` dosyasi calistirilabilir. Kok dizinde
+`npm install` calistirmak gerekmez; otomatik `postinstall` bilerek kullanilmaz.
 
 Tarayıcıda → **http://127.0.0.1:3001**
 
@@ -167,7 +169,7 @@ loraix-console/
 
 1. Reponun bir kopyasını PC'ye kopyala (veya zip aç)
 2. Node.js 20+ kurulu olmasını sağla
-3. `npm run install:all && npm run build` (bir kez)
+3. `npm run setup` veya Windows'ta `install.bat` (bir kez)
 4. `npm start` ile çalıştır
 5. Linux/PM2 kurulumu için `KURULUM-PM2.md` dosyasındaki adımları uygula
 
