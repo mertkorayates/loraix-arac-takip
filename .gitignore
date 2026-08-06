@@ -12,7 +12,6 @@ backend/data/
 
 .env
 .env.*
-!.env.example
 
 *.log
 *.zip

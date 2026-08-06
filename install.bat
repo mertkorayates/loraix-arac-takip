@@ -40,7 +40,7 @@ echo [OK]   npm %NPMV%
 echo.
 echo [1/2] Backend bagimliliklari yukleniyor...
 echo       better-sqlite3 native derlenir, ilk seferde 1-2 dk surebilir.
-call npm install --prefix backend --no-audit --no-fund
+call npm --prefix backend install --no-audit --no-fund
 if errorlevel 1 (
     echo [HATA] backend npm install basarisiz.
     echo        Windows Build Tools eksik olabilir:
@@ -53,8 +53,8 @@ echo.
 echo [2/2] Frontend bundle kontrol...
 if not exist "frontend\dist\index.html" (
     echo       Bundle yok, build aliniyor...
-    call npm install --prefix frontend --no-audit --no-fund
-    call npm run build --prefix frontend
+    call npm --prefix frontend install --no-audit --no-fund
+    call npm --prefix frontend run build
 )
 
 REM Veri klasoru

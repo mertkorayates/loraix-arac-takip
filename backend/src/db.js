@@ -3,13 +3,11 @@
  * DB dosyasi: backend/data/loraix.db
  */
 import Database from 'better-sqlite3';
-import { config as loadEnv } from 'dotenv';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { mkdirSync } from 'node:fs';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
-loadEnv({ path: join(__dirname, '..', '..', '.env'), quiet: true });
 const dataDir   = join(__dirname, '..', 'data');
 mkdirSync(dataDir, { recursive: true });
 const dbPath    = join(dataDir, 'loraix.db');
@@ -112,10 +110,10 @@ export const setSetting = (k, v) => stmtSetSetting.run(k, v);
  *     yerine gps/<devEUI> kullaniyor)
  */
 if (getSetting('mqtt.url') === null) {
-  setSetting('mqtt.url',   process.env.LORAIX_MQTT_URL || '');
-  setSetting('mqtt.topic', process.env.LORAIX_MQTT_TOPIC || 'gps/+');
-  setSetting('mqtt.user',  process.env.LORAIX_MQTT_USER || '');
-  setSetting('mqtt.pass',  process.env.LORAIX_MQTT_PASS || '');
+  setSetting('mqtt.url',   '');
+  setSetting('mqtt.topic', 'gps/+');
+  setSetting('mqtt.user',  '');
+  setSetting('mqtt.pass',  '');
 }
 if (!getSetting('online.threshold_s')) {
   setSetting('online.threshold_s', '120');   /* 2 dk uplink yoksa OFFLINE */

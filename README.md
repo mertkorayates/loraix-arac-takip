@@ -65,15 +65,15 @@ Tarayıcı: **http://localhost:5173** (Vite proxy → backend)
 
 | Ayar | Default |
 |---|---|
-| `mqtt.url` | boş (UI veya `LORAIX_MQTT_URL`) |
+| `mqtt.url` | boş (UI'dan girilir) |
 | `mqtt.topic` | `gps/+` |
 | `mqtt.user` / `mqtt.pass` | (boş) |
 | `online.threshold_s` | 120 |
 | `gps.max_hdop` | 10 |
 
 Tüm ayarlar UI'dan **Ayarlar** sayfasında değiştirilebilir, anında etki eder.
-Gerçek MQTT parolaları Git'e eklenmez; ilk kurulumda UI'dan girilebilir veya
-`.env.example` kopyalanarak yerel `.env` dosyasında tutulabilir.
+Gerçek MQTT parolaları Git'e eklenmez; ilk kurulumda **Ayarlar** sayfasından girilir.
+Uygulama `.env` dosyasına veya `dotenv` paketine ihtiyaç duymaz.
 
 ### ChirpStack tarafı
 

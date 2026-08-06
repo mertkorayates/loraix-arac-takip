@@ -40,14 +40,14 @@ echo "[OK]   npm $(npm -v)"
 # Backend bagimliliklarini yukle
 echo
 echo "[1/2] Backend bagimliliklari yukleniyor (better-sqlite3 native derlemesi yapilacak)..."
-npm install --prefix backend --no-audit --no-fund
+npm --prefix backend install --no-audit --no-fund
 
 echo
 echo "[2/2] Frontend bundle kontrol (dist/ hazir olmali, build atmaya gerek yok)..."
 if [ ! -f frontend/dist/index.html ]; then
     echo "       Bundle yok, build aliniyor..."
-    npm install --prefix frontend --no-audit --no-fund
-    npm run build --prefix frontend
+    npm --prefix frontend install --no-audit --no-fund
+    npm --prefix frontend run build
 fi
 
 # Veri klasoru
